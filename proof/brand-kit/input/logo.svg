@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <title>Sunrise Bakes</title>
+  <defs><clipPath id="sun"><circle cx="60" cy="60" r="52"/></clipPath></defs>
+  <g clip-path="url(#sun)">
+    <rect width="120" height="120" fill="#c2410c"/>
+    <rect y="66" width="120" height="9" fill="#fff4df"/>
+    <rect y="84" width="120" height="9" fill="#fff4df"/>
+  </g>
+</svg>

@@ -57,7 +57,7 @@ Give the owner:
 3. **Gaps to fill:** every [bracketed] item and any assumption you made.
 4. **Follow-up:** when to check back and what to check ("Thursday: confirm the replacement arrived"). If you can set reminders or tasks, offer to.
 
-When several messages are pasted at once, number the replies in the same order as the messages. Put any that need the owner's attention first.
+When several messages are pasted at once, number the replies in the same order as the messages. Start with one line naming the ones that need the owner first (a fact to check, a decision to make, or a stop-and-tell-the-owner case).
 
 ## Learning the voice
 

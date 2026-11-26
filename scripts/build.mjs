@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, statSync, mkdirSync, writeFileSync, rmSync, 
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
+import { buildExamples } from './examples.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skillsDir = join(root, 'skills');
@@ -113,4 +114,5 @@ for (const { dir } of skills) {
   writeFileSync(join(outDir, `${dir}.zip`), zip);
   console.log(`${dir}.zip  ${entries.length} files  ${(zip.length / 1024).toFixed(1)} KB`);
 }
-console.log(`\nOK: ${skills.length} skills validated and zipped to site/downloads/`);
+buildExamples(root);
+console.log(`\nOK:${skills.length} skills validated and zipped to site/downloads/`);
