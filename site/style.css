@@ -297,3 +297,14 @@ section.block.tight { padding: 12px 0 8px; }
 .cta h2 { margin: 0 auto 24px; max-width: 620px; }
 
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } a.tile:hover, a.tile:focus-visible { transform: none; } }
+
+/* promo video page */
+.video { max-width: 960px; border-radius: 22px; overflow: hidden; background: #000; box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 1px #2a2a2a; }
+.video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+.credit { max-width: 960px; margin-top: 14px; }
+.checks { margin-top: 56px; max-width: 960px; }
+.checks h3 { font-size: 26px; }
+.checks p { max-width: 640px; }
+.checks figure { margin: 22px 0 0; }
+.checks img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); }
+.checks figcaption { color: var(--soft); font-size: 13px; margin-top: 8px; }

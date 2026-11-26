@@ -145,19 +145,19 @@ const script = `  <script>
 
 const HONEST = 'This is a real run. Claude loaded the skill with nothing else, and its replies are shown word for word. The owner&rsquo;s messages were written by us for Sunrise Bakes, an imaginary bakery in Accra.';
 
-function bubble(role, html, { clamp = false, attach = '' } = {}) {
-  const who = role === 'owner' ? 'Owner &middot; Sunrise Bakes' : 'Claude';
+function bubble(role, html, { clamp = false, attach = '', owner = 'Owner &middot; Sunrise Bakes' } = {}) {
+  const who = role === 'owner' ? owner : 'Claude';
   return `<div class="msg ${role}"><p class="who">${who}</p><div class="bubble${clamp ? ' clamp' : ''}"><div class="body">${html}</div>${attach}${clamp ? '<button class="toggle" type="button" aria-expanded="false">Show all</button>' : ''}</div></div>`;
 }
 
-function chat(turns, read) {
+function chat(turns, read, owner) {
   return `<div class="chat">${turns.map((t) => {
     const text = read(t.file);
-    return bubble(t.role, md(text), { clamp: t.role === 'assistant' && text.length > 1400, attach: t.attach || '' });
+    return bubble(t.role, md(text), { clamp: t.role === 'assistant' && text.length > 1400, attach: t.attach || '', owner });
   }).join('\n')}</div>`;
 }
 
-function page({ slug, title, desc, extra, eyebrow, h1, lead, body, next, skill }) {
+function page({ slug, title, desc, extra, eyebrow, h1, lead, body, next, skill, honest = HONEST }) {
   return `${head({ slug, title, desc, extra })}
 <body class="example">
   <main>
@@ -169,7 +169,7 @@ function page({ slug, title, desc, extra, eyebrow, h1, lead, body, next, skill }
     </header>
 
     <section class="block tight">
-      <div class="wrap"><p class="honest"><span aria-hidden="true">&#10003;</span><span>${HONEST}</span></p></div>
+      <div class="wrap"><p class="honest"><span aria-hidden="true">&#10003;</span><span>${honest}</span></p></div>
     </section>
 ${body}
     <section class="block cta-block">
@@ -208,7 +208,7 @@ export function buildExamples(root) {
   copy('brand-kit/input/logo.svg', 'brand-kit/logo.svg');
   copy('flyer/cake-offer-post.png', 'flyer/cake-offer-post.png');
   copy('flyer/cake-offer-story.png', 'flyer/cake-offer-story.png');
-  for (const f of ['cake-offer-post.jpg', 'cake-offer-story.jpg']) if (!existsSync(join(assets, 'flyer', f))) throw new Error('missing assets/flyer/' + f + ' (run scripts/optimize-proof.mjs)');
+  for (const f of ['flyer/cake-offer-post.jpg', 'flyer/cake-offer-story.jpg', 'promo/reveal-ad-web.mp4', 'promo/reveal-ad-poster.jpg', 'promo/probe-sheet.jpg', 'promo/final-sheet.jpg']) if (!existsSync(join(assets, f))) throw new Error('missing assets/' + f + ' (committed file; JPGs come from scripts/optimize-proof.mjs, the mp4 is a copy of proof/product-promo-video/reveal-ad-web.mp4)');
 
   const brandText = rd('brand-kit/brand.md');
   const brand = parseBrand(brandText);
@@ -255,7 +255,7 @@ export function buildExamples(root) {
   const brandPage = page({
     slug: 'brand-kit', skill: 'brand-kit', title: 'Brand kit, for real', extra: fontsLink,
     desc: 'A real run of the brand kit skill: a bakery owner answers a few questions and gets one brand.md with colours, fonts, voice, contact details and policies.',
-    eyebrow: 'Example 1 of 3 &middot; Brand kit',
+    eyebrow: 'Example 1 of 4 &middot; Brand kit',
     h1: 'Brand kit, for real. <span class="rest">Two messages in, one tidy brand file out.</span>',
     lead: 'The owner sent a logo and one sentence. Claude asked five short questions, then wrote a <code>brand.md</code> with colours, fonts, voice, contact details and policies.',
     next: { slug: 'flyer', label: 'Flyer' },
@@ -284,7 +284,7 @@ export function buildExamples(root) {
   const flyerPage = page({
     slug: 'flyer', skill: 'flyer', title: 'Flyer, for real', extra: fontsLink,
     desc: 'A real run of the flyer skill: one sentence about a weekend cake offer becomes an Instagram post and a WhatsApp status, in the bakery’s own colours and fonts.',
-    eyebrow: 'Example 2 of 3 &middot; Flyer',
+    eyebrow: 'Example 2 of 4 &middot; Flyer',
     h1: 'Flyer, for real. <span class="rest">One sentence in, two ready-to-post sizes out.</span>',
     lead: 'The owner asked for a flyer for this weekend&rsquo;s cake offer. Claude checked the words, then made an Instagram post and a WhatsApp status.',
     next: { slug: 'customer-reply', label: 'Customer reply' },
@@ -335,10 +335,10 @@ export function buildExamples(root) {
   const replyPage = page({
     slug: 'customer-reply', skill: 'customer-reply', title: 'Customer reply, for real',
     desc: 'A real run of the customer reply skill: three messages from three channels get three drafted replies in the bakery’s own voice, plus a list of what to check and when to follow up.',
-    eyebrow: 'Example 3 of 3 &middot; Customer reply',
+    eyebrow: 'Example 3 of 4 &middot; Customer reply',
     h1: 'Customer reply, for real. <span class="rest">Three messages in, three drafted replies out.</span>',
     lead: 'A WhatsApp complaint, a 3-star Google review and an Instagram enquiry. Claude drafted a reply to each in the bakery&rsquo;s voice, kept to its real policies, and flagged what only the owner can answer.',
-    next: null,
+    next: { slug: 'product-promo-video', label: 'Product promo video' },
     body: `
     <section class="block" id="chat"><div class="wrap">
       <p class="eyebrow">The conversation</p>
@@ -356,8 +356,48 @@ ${chan}
     </div></section>`,
   });
 
+
+  // ---- product promo video ----
+  const pTurns = [
+    { role: 'owner', file: 'product-promo-video/owner-brief.md' }, { role: 'assistant', file: 'product-promo-video/turn1-assistant.md' },
+    { role: 'owner', file: 'product-promo-video/turn2-owner.md' }, { role: 'assistant', file: 'product-promo-video/turn2-assistant.md' },
+  ];
+  const credit = (rd('product-promo-video/turn2-assistant.md').match(/^Music: .*$/m) || [''])[0];
+  if (!credit) throw new Error('music credit line not found in turn2-assistant.md');
+  const promoPage = page({
+    slug: 'product-promo-video', skill: 'product-promo-video', title: 'Promo video, for real',
+    desc: 'A real run of the product promo video skill: one written brief becomes a 42-second keynote-style teaser ad for an open-source library, using real footage of the live site.',
+    eyebrow: 'Example 4 of 4 &middot; Product promo video',
+    h1: 'Promo video, for real. <span class="rest">One brief in, a 42-second teaser out.</span>',
+    lead: 'The owner wrote a brief for Reveal, his open-source scroll-effects library. Claude played it back, wrote the script, and made the ad with real footage of the live site.',
+    next: null, honest: 'This is a real run. Claude loaded the skill with nothing else, and its replies are shown word for word. The owner&rsquo;s messages were written by Bright about his own open-source library, Reveal. The ad was made by Claude following the skill, with real footage captured from the live site.',
+    body: `
+    <section class="block" id="chat"><div class="wrap">
+      <p class="eyebrow">The conversation</p>
+      <h2>A brief, an approval, one correction. <span class="rest">Here is every word.</span></h2>
+      ${chat(pTurns, rd, 'Owner &middot; Bright, for Reveal')}
+    </div></section>
+
+    <section class="block" id="output"><div class="wrap">
+      <p class="eyebrow">What came out</p>
+      <h2>A 42-second teaser, with music. <span class="rest">Press play. Sound is off until you start it.</span></h2>
+      <div class="video reveal">
+        <video controls playsinline preload="metadata" poster="/examples/assets/promo/reveal-ad-poster.jpg" width="1280" height="720"><source src="/examples/assets/promo/reveal-ad-web.mp4" type="video/mp4">Your browser cannot play this video.</video>
+      </div>
+      <p class="small credit">${esc(credit)}</p>
+      <div class="checks reveal">
+        <p class="eyebrow">The skill checks its own work</p>
+        <h3>15 stills before rendering</h3>
+        <p>Before it renders the whole video, Claude lays out 15 stills from the timeline and checks them for text that is cut off, wrong numbers and clumsy timing. Then it checks again on the finished video.</p>
+        <figure><img src="/examples/assets/promo/probe-sheet.jpg" width="1400" height="1313" alt="Contact sheet of 15 stills from the ad, checked before the full render"><figcaption>The 15-still check, before rendering</figcaption></figure>
+        <figure><img src="/examples/assets/promo/final-sheet.jpg" width="1600" height="540" alt="Contact sheet of stills from the finished video"><figcaption>The same check on the finished video</figcaption></figure>
+      </div>
+    </div></section>`,
+  });
+
+  writeFileSync(join(outDir, 'product-promo-video.html'), promoPage);
   writeFileSync(join(outDir, 'brand-kit.html'), brandPage);
   writeFileSync(join(outDir, 'flyer.html'), flyerPage);
   writeFileSync(join(outDir, 'customer-reply.html'), replyPage);
-  console.log('examples: brand-kit.html, flyer.html, customer-reply.html + assets');
+  console.log('examples: brand-kit, flyer, customer-reply, product-promo-video + assets');
 }

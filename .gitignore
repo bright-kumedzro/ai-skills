@@ -4,3 +4,8 @@ _*.html
 .render-*.html
 .vercel
 .env*
+proof/product-promo-video/cap/
+proof/product-promo-video/frames/
+proof/product-promo-video/probe/
+proof/**/*.mp4
+proof/**/*.mp3

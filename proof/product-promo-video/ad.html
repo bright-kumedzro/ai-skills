@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reveal ad, 16:9</title>
+<!-- Reveal teaser, 42 s. Built from the product-promo-video template. render.cjs adds ?still and calls window.render(t) per frame.
+     Footage: cap/<clip>/NNNN.jpg at 25 fps from capture-reveal.cjs. -->
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600&display=block" rel="stylesheet">
+<style>
+  :root { --accent: #33adff; --bg: #0c0c0c; --ink: #f4f4f5; --gray: #9a9aa3; --line: #26262b; --panel: #131316; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: "Plus Jakarta Sans", sans-serif; }
+  .a { position: absolute; }
+  .fx { opacity: 0; will-change: transform, filter, opacity; }
+  .center { left: 0; right: 0; text-align: center; }
+  .hd { font-weight: 800; letter-spacing: -0.04em; line-height: 1.04; }
+  .big { font-size: 104px; } .mid { font-size: 80px; }
+  .eyebrow { font-weight: 700; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  .sub { font-size: 32px; line-height: 1.45; color: var(--gray); font-weight: 500; }
+  .acc { color: var(--accent); }
+  .frag { position: absolute; padding: 22px 30px; border-radius: 18px; background: #151518; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,0.5); font-size: 28px; font-weight: 600; color: var(--ink); }
+  .frag b { color: var(--accent); font-weight: 800; }
+  .panel { position: absolute; left: 880px; top: 90px; width: 940px; height: 900px; border-radius: 44px; background: radial-gradient(120% 90% at 80% 0%, #10293a 0%, var(--panel) 55%); border: 1px solid #202026; opacity: 0; }
+  .win { position: absolute; left: 930px; top: 209px; width: 840px; border-radius: 22px; background: #0f0f11; box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px #2a2a30; overflow: hidden; opacity: 0; }
+  .win .bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 20px; background: #1a1a1e; border-bottom: 1px solid var(--line); }
+  .win .bar b { width: 12px; height: 12px; border-radius: 50%; background: #3a3a41; }
+  .win .bar span { flex: 1; text-align: center; margin-right: 50px; font-size: 16px; color: var(--gray); font-weight: 500; }
+  .win .screen { position: relative; width: 840px; height: 616px; background: #0c0c0c; }
+  .win .screen img { position: absolute; left: 0; top: 0; width: 840px; height: 616px; opacity: 0; }
+  .copy { left: 120px; top: 340px; width: 720px; }
+  .note { font-family: Caveat, cursive; font-weight: 600; font-size: 54px; color: var(--accent); }
+  .badge { display: inline-flex; align-items: center; gap: 12px; padding: 14px 26px; border-radius: 999px; border: 1px solid #34343b; background: #151518; font-weight: 700; font-size: 26px; margin-right: 14px; }
+  .badge i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+  .logo { font-weight: 800; font-size: 150px; letter-spacing: -0.05em; text-shadow: 0 0 80px rgba(51,173,255,0.35); }
+</style>
+</head>
+<body>
+  <!-- 1 · hook -->
+  <div id="s1a" class="a center hd big fx" style="top: 400px">A page people scroll past.</div>
+  <div id="s1b" class="a center sub fx" style="top: 560px">Give it one moment they stop for.</div>
+
+  <!-- 2 · facts as fragments -->
+  <div id="s2frags">
+    <div class="frag fx" style="left: 250px; top: 230px"><b>0</b> dependencies</div>
+    <div class="frag fx" style="left: 1230px; top: 270px"><b>12-14 kB</b> an effect</div>
+    <div class="frag fx" style="left: 300px; top: 770px">Reduced-motion <b>ready</b></div>
+    <div class="frag fx" style="left: 1180px; top: 730px">Draws only <b>on screen</b></div>
+  </div>
+  <div id="s2a" class="a center hd mid fx" style="top: 470px">Light enough to forget.</div>
+
+  <!-- 3 · name reveal -->
+  <div id="logo" class="a center logo fx" style="top: 380px">Reveal</div>
+  <div id="tag" class="a center sub fx" style="top: 590px">26 scroll effects. One npm package.</div>
+
+  <!-- 4-6 · real footage -->
+  <div id="panel" class="panel"></div>
+  <div id="c4" class="a copy fx"><div class="eyebrow">Image reveals</div>
+    <div class="hd mid" style="margin-top: 20px">One picture takes<br><span class="acc">another apart.</span></div>
+    <div class="sub" style="margin-top: 24px">Fire. Shadow clones. A page curl.</div></div>
+  <div id="c5" class="a copy fx"><div class="eyebrow">Scroll effects</div>
+    <div class="hd mid" style="margin-top: 20px">Your words.<br><span class="acc">Your numbers.</span></div>
+    <div class="sub" style="margin-top: 24px">8 effects for your own content.</div></div>
+  <div id="c6" class="a copy fx"><div class="eyebrow">For developers</div>
+    <div class="hd mid" style="margin-top: 20px">Three lines.<br><span class="acc">Done.</span></div>
+    <div class="sub" style="margin-top: 24px">From npm. No dependencies.</div>
+    <div id="badges" class="fx" style="margin-top: 34px"><span class="badge"><i></i>npm</span><span class="badge"><i></i>GitHub</span></div></div>
+  <div id="w" class="win"><div class="bar"><b></b><b></b><b></b><span id="url">reveal.brightkumedzro.com</span></div>
+    <div class="screen" id="screen"></div></div>
+  <div id="n18" class="a note fx" style="left: 1560px; top: 130px">18 of them</div>
+
+  <!-- 7 · close -->
+  <img id="bk" class="a fx" src="bk-mark.png" alt="" style="left: 910px; top: 270px; width: 100px; height: 100px">
+  <div id="e1" class="a center hd mid fx" style="top: 420px">Free and open source.</div>
+  <div id="e2" class="a center sub fx" style="top: 560px; color: var(--accent); font-weight: 700">reveal.brightkumedzro.com</div>
+  <div id="e3" class="a center sub fx" style="top: 640px; font-size: 28px">npm i @brightkumedzro/reveal</div>
+
+<script>
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeIO = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const $ = (id) => document.getElementById(id);
+  const show = (el, t, a, b, rise = 24, IN = 0.8, OUT = 0.5, extra = "") => {
+    const i = ease((t - a) / IN), o = clamp((t - (b - OUT)) / OUT), v = i * (1 - o);
+    el.style.opacity = v; el.style.filter = `blur(${(1 - i) * 12 + o * 10}px)`; el.style.transform = `translateY(${(1 - i) * rise - o * 10}px) ${extra}`;
+    return v;
+  };
+  const S = { s1: [0.2, 3.5], s2: [3.5, 7.0], s3: [7.0, 10.5], s4: [10.5, 19.3], s5: [19.3, 27.5], s6: [27.5, 36.0], s7: [36.0, 42.0] };
+  window.TOTAL = 42;
+  const FPS = 25;
+  // footage clips: dir, start (s), frames used, page label
+  const CLIPS = [
+    { d: "fire", at: 11.0, n: 68, url: "reveal.brightkumedzro.com/fire" },
+    { d: "clone", at: 13.4, n: 68, url: "reveal.brightkumedzro.com/clone" },
+    { d: "curl", at: 15.8, n: 68, url: "reveal.brightkumedzro.com/curl" },
+    { d: "words", at: 19.9, n: 56, url: "reveal.brightkumedzro.com/scroll" },
+    { d: "count", at: 21.8, n: 54, url: "reveal.brightkumedzro.com/scroll" },
+    { d: "chrome", at: 23.7, n: 66, url: "reveal.brightkumedzro.com/scroll" },
+    { d: "use", at: 27.9, n: 105, url: "reveal.brightkumedzro.com/use" },
+  ];
+  const XF = 0.3, pending = [];
+  CLIPS.forEach((c) => { c.img = document.createElement("img"); c.img.alt = ""; $("screen").appendChild(c.img); });
+  const setFrame = (img, src) => { if (img.dataset.src === src) return; img.dataset.src = src; img.src = src; pending.push(img.decode().catch(() => {})); };
+
+  window.render = async (t) => {
+    pending.length = 0;
+    show($("s1a"), t, S.s1[0], S.s1[1]); show($("s1b"), t, S.s1[0] + 0.5, S.s1[1]);
+    [...$("s2frags").children].forEach((f, i) => {
+      show(f, t, S.s2[0] + i * 0.18, S.s2[1], 30, 0.7, 0.6, `rotate(${[-2, 1.5, -1.5, 2][i % 4]}deg) translate(${Math.sin(t * 0.8 + i) * 6}px, ${Math.cos(t * 0.7 + i) * 6}px)`);
+    });
+    show($("s2a"), t, S.s2[0] + 0.9, S.s2[1]);
+    { const l = t - S.s3[0], k = ease(l / 1), lo = clamp((t - (S.s3[1] - 0.5)) / 0.5), lg = $("logo");
+      lg.style.opacity = clamp(l / 0.5) * (1 - lo); lg.style.filter = `blur(${(1 - k) * 12 + lo * 10}px)`; lg.style.transform = `scale(${1.3 - 0.3 * k})`;
+      show($("tag"), t, S.s3[0] + 1.0, S.s3[1]); }
+    // panel + window across scenes 4-6
+    { const a = S.s4[0], b = S.s6[1], i = easeIO((t - a) / 0.9), o = clamp((t - (b - 0.6)) / 0.6), p = $("panel");
+      p.style.opacity = i * (1 - o); p.style.transform = `translateX(${(1 - i) * 160}px) scale(${0.97 + 0.03 * i})`;
+      const w = $("w"), wi = easeIO((t - (a + 0.4)) / 0.8), wo = clamp((t - (b - 0.5)) / 0.5);
+      w.style.opacity = wi * (1 - wo); w.style.transform = `translateY(${(1 - wi) * 60 - wo * 30}px) scale(${0.97 + 0.03 * wi})`; w.style.filter = `blur(${wo * 8}px)`; }
+    show($("c4"), t, S.s4[0] + 0.2, S.s4[1]); show($("c5"), t, S.s5[0] + 0.2, S.s5[1]); show($("c6"), t, S.s6[0] + 0.2, S.s6[1]);
+    show($("n18"), t, S.s4[0] + 4.2, S.s4[1], 24, 0.8, 0.5, "rotate(-6deg)");
+    show($("badges"), t, S.s6[0] + 4.4, S.s6[1], 14);
+    // footage: each clip plays by frame index and dissolves in over XF on top of the previous one
+    let label = CLIPS[0].url;
+    CLIPS.forEach((c) => {
+      const f = Math.min(c.n, Math.max(1, Math.floor((t - c.at) * FPS) + 1));
+      c.img.style.opacity = t < c.at ? 0 : clamp((t - c.at) / XF);
+      if (t >= c.at) { label = c.url; setFrame(c.img, `cap/${c.d}/${String(f).padStart(4, "0")}.jpg`); }
+    });
+    $("url").textContent = label;
+    { const a = S.s7[0];
+      const k = ease((t - a - 0.2) / 0.9), bk = $("bk"); bk.style.opacity = k; bk.style.filter = `blur(${(1 - k) * 10}px)`; bk.style.transform = `scale(${1.2 - 0.2 * k})`;
+      show($("e1"), t, a + 0.6, 99); show($("e2"), t, a + 1.2, 99); show($("e3"), t, a + 1.6, 99);
+      document.body.style.opacity = 1 - clamp((t - (window.TOTAL - 0.5)) / 0.5); }
+    await Promise.all(pending);
+  };
+  if (!location.search.includes("still")) { const t0 = performance.now(); const tick = async (now) => { await window.render(((now - t0) / 1000) % window.TOTAL); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+</script>
+</body>
+</html>
