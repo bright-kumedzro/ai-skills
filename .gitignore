@@ -3,3 +3,4 @@ site/downloads/
 _*.html
 .render-*.html
 .vercel
+.env*
