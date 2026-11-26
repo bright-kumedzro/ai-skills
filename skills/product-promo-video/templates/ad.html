@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product ad, 16:9</title>
+<!-- Starter composition. Replace copy, colours, fonts, logo and CLIPS. Open in Chrome to preview (it loops);
+     scripts/render.cjs adds ?still and calls window.render(t) per frame. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root { --brand: #08283B; --accent: #FF5A00; --bg: #FDFDFD; --off: #F6F6F6; --gray: #6B7280; --line: #E6E8EB; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--brand); font-family: Inter, sans-serif; }
+  .a { position: absolute; }
+  .fx { opacity: 0; will-change: transform, filter, opacity; }
+  .center { left: 0; right: 0; text-align: center; }
+  .hd { font-family: Poppins, sans-serif; font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; }
+  .big { font-size: 96px; } .mid { font-size: 76px; }
+  .eyebrow { font-weight: 600; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+  .sub { font-size: 30px; line-height: 1.45; color: var(--gray); font-weight: 500; }
+  .acc { color: var(--accent); }
+  .frag { position: absolute; padding: 20px 26px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(8, 40, 59, 0.08); font-size: 24px; font-weight: 500; color: var(--gray); }
+  /* Footage: browser window on a brand panel, copy on the left */
+  .panel { position: absolute; left: 880px; top: 90px; width: 940px; height: 900px; border-radius: 44px; background: var(--brand); opacity: 0; }
+  .win { position: absolute; left: 930px; top: 209px; width: 840px; border-radius: 22px; background: #fff; box-shadow: 0 40px 80px rgba(8, 40, 59, 0.28); overflow: hidden; opacity: 0; }
+  .win .bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 20px; background: var(--off); border-bottom: 1px solid var(--line); }
+  .win .bar b { width: 12px; height: 12px; border-radius: 50%; background: #D5D9DE; }
+  .win .bar span { flex: 1; text-align: center; margin-right: 50px; font-size: 16px; color: var(--gray); font-weight: 500; }
+  .win .screen { position: relative; width: 840px; height: 616px; background: var(--off); display: grid; place-items: center; color: var(--gray); font-size: 20px; }
+  .win .screen img { position: absolute; left: 0; top: 0; width: 840px; height: 616px; }
+  .win .screen img.xf { opacity: 0; }
+  .copy { left: 120px; top: 360px; width: 680px; }
+  .toast { position: absolute; display: flex; align-items: center; gap: 14px; padding: 18px 22px; border-radius: 16px; background: #fff; font-size: 18px; font-weight: 600; box-shadow: 0 20px 40px rgba(8, 40, 59, 0.3); z-index: 30; }
+  .toast i { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-style: normal; }
+  #cursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 50; pointer-events: none; opacity: 0; }
+  .ripple { position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--accent); z-index: 49; opacity: 0; }
+  .logo { font-family: Poppins; font-weight: 600; font-size: 120px; letter-spacing: -0.04em; }
+</style>
+<!-- rec-data.js comes from scripts/rec-data.cjs; without it the footage window shows a placeholder -->
+<script src="rec-data.js" onerror="window.REC = {}"></script>
+</head>
+<body>
+  <!-- 1 · hook -->
+  <div id="s1a" class="a center hd big fx" style="top: 400px">[The problem, in one line.]</div>
+  <div id="s1b" class="a center sub fx" style="top: 540px">[One line that makes it felt.]</div>
+
+  <!-- 2 · pain points -->
+  <div id="s2frags">
+    <div class="frag fx" style="left: 240px; top: 220px">[Pain point one]</div>
+    <div class="frag fx" style="left: 1240px; top: 260px">[Pain point two]</div>
+    <div class="frag fx" style="left: 320px; top: 760px">[Pain point three]</div>
+    <div class="frag fx" style="left: 1180px; top: 720px">[Pain point four]</div>
+  </div>
+  <div id="s2a" class="a center hd mid fx" style="top: 470px">[It doesn't have to be this way.]</div>
+
+  <!-- 3 · reveal -->
+  <div id="logo" class="a center logo fx" style="top: 400px">[Product]</div>
+  <div id="tag" class="a center sub fx" style="top: 580px">[Tagline]</div>
+
+  <!-- 4 · a role's journey in the real app (copy one block per CLIPS entry) -->
+  <div id="panel" class="panel"></div>
+  <div id="c4" class="a copy fx">
+    <div class="eyebrow">[Role]</div>
+    <div class="hd mid" style="margin-top: 18px">[What they get,<br><span class="acc">in two lines.</span>]</div>
+    <div class="sub" style="margin-top: 22px">[One line of value.]</div>
+  </div>
+  <div id="w4" class="win"><div class="bar"><b></b><b></b><b></b><span>[app.example.com]</span></div>
+    <div class="screen">footage: run capture.cjs + rec-data.cjs<img id="i4" alt=""><img id="i4x" class="xf" alt=""></div></div>
+  <div id="t4" class="toast fx" style="left: 1260px; top: 860px"><i>✓</i>[Request sent]</div>
+
+  <!-- 5 · close -->
+  <div id="elogo" class="a center logo fx" style="top: 380px">[Product]</div>
+  <div id="e1" class="a center hd mid fx" style="top: 560px">[Closing line.]</div>
+  <div id="e2" class="a center sub fx" style="top: 680px">[url or call to action]</div>
+
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div id="ripple" class="ripple"></div>
+
+<script>
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const easeIO = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  const $ = (id) => document.getElementById(id);
+  // Keynote blur-in / blur-out between a and b (seconds)
+  const show = (el, t, a, b, rise = 24, IN = 0.8, OUT = 0.5) => {
+    const i = ease((t - a) / IN), o = clamp((t - (b - OUT)) / OUT), v = i * (1 - o);
+    el.style.opacity = v; el.style.filter = `blur(${(1 - i) * 12 + o * 10}px)`; el.style.transform = `translateY(${(1 - i) * rise - o * 10}px)`;
+    return v;
+  };
+
+  // Timeline: [start, end] in seconds per scene
+  const S = { s1: [0.2, 3.8], s2: [3.8, 8.0], s3: [8.0, 11.4], s4: [11.4, 23.6], s5: [23.6, 29.5] };
+  window.TOTAL = 29.5;
+
+  // Real-app clips. segs: [from, to, speed] in recording seconds (cuts dissolve into each other);
+  // end: final click point in app CSS px, then the toast lands. Recorded at 900×660 CSS px, shown 840 wide.
+  const K = 840 / 900, SX = 930, SY = 209 + 46;
+  const CLIPS = {
+    demo: { scene: "s4", copy: "c4", win: "w4", img: "i4", toast: "t4", segs: [[0.5, 6.0, 1.3], [12.0, 17.0, 1.3]], end: null },
+  };
+  const LEAD = 0.55, XF = 0.6;
+  const clipTime = (c, u) => {
+    let acc = 0;
+    for (const [a, b, sp] of c.segs) { const d = (b - a) / sp; if (u < acc + d) return { r: a + Math.max(0, u - acc) * sp, sp }; acc += d; }
+    const last = c.segs[c.segs.length - 1];
+    return { r: last[1], sp: last[2], hold: u - acc };
+  };
+  const crossAt = (c, u) => {
+    let acc = 0;
+    for (let i = 0; i < c.segs.length - 1; i++) {
+      const [a0, b0, s0] = c.segs[i], [a1, , s1] = c.segs[i + 1];
+      acc += (b0 - a0) / s0;
+      if (Math.abs(u - acc) < XF / 2) { const k = (u - acc + XF / 2) / XF; return { r0: Math.min(b0, b0 - (acc - u) * s0), r1: a1 + Math.max(0, u - acc) * s1, k: k * k * (3 - 2 * k) }; }
+    }
+    return null;
+  };
+  const frameAt = (frames, r) => { let lo = 0, hi = frames.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (frames[m][0] <= r) lo = m; else hi = m - 1; } return frames[lo][1]; };
+  // Cursor rests on each logged click point, gliding in over the 0.6 s before it
+  const appCursor = (log, r) => {
+    let pos = [860, 620], prevT = -1;
+    for (const [pt, x, y] of log) {
+      const t1 = pt - 0.12, t0 = Math.max(prevT, pt - 0.6);
+      if (r >= t1) { pos = [x, y]; prevT = pt; continue; }
+      if (r > t0) { const k = easeIO((r - t0) / (t1 - t0)); pos = [pos[0] + (x - pos[0]) * k, pos[1] + (y - pos[1]) * k]; }
+      break;
+    }
+    return pos;
+  };
+  const toPage = ([x, y]) => [SX + x * K, SY + y * K];
+  const pending = [];
+  const setFrame = (img, src) => { if (img.dataset.src === src) return; img.dataset.src = src; img.src = src; pending.push(img.decode().catch(() => {})); };
+
+  window.render = async (t) => {
+    pending.length = 0;
+    let cur = null, clickAt = null;
+    // 1 · hook
+    show($("s1a"), t, S.s1[0], S.s1[1]); show($("s1b"), t, S.s1[0] + 0.5, S.s1[1]);
+    // 2 · pain points drift in, then blur away
+    [...$("s2frags").children].forEach((f, i) => {
+      show(f, t, S.s2[0] + i * 0.18, S.s2[1], 30, 0.7, 0.6);
+      f.style.transform += ` rotate(${[-2, 1.5, -1.5, 2][i % 4]}deg) translate(${Math.sin(t * 0.8 + i) * 6}px, ${Math.cos(t * 0.7 + i) * 6}px)`;
+    });
+    show($("s2a"), t, S.s2[0] + 0.9, S.s2[1]);
+    // 3 · reveal
+    { const l = t - S.s3[0], k = ease(l / 1), lo = clamp((t - (S.s3[1] - 0.5)) / 0.5), lg = $("logo");
+      lg.style.opacity = clamp(l / 0.5) * (1 - lo); lg.style.filter = `blur(${(1 - k) * 12 + lo * 10}px)`; lg.style.transform = `scale(${1.3 - 0.3 * k})`;
+      show($("tag"), t, S.s3[0] + 1.0, S.s3[1]); }
+    // Brand panel through the footage scenes
+    { const a = S.s4[0], b = S.s4[1], i = easeIO((t - a) / 0.9), o = clamp((t - (b - 0.6)) / 0.6), p = $("panel");
+      p.style.opacity = i * (1 - o); p.style.transform = `translateX(${(1 - i) * 160}px) scale(${0.97 + 0.03 * i})`; }
+    const win = (el, a, b) => { const i = easeIO((t - a) / 0.8), o = clamp((t - (b - 0.5)) / 0.5); el.style.opacity = i * (1 - o); el.style.transform = `translateY(${(1 - i) * 60 - o * 30}px) scale(${0.97 + 0.03 * i})`; el.style.filter = `blur(${o * 8}px)`; };
+    // 4 · real-app clips
+    for (const [name, c] of Object.entries(CLIPS)) {
+      const [a, b] = S[c.scene];
+      show($(c.copy), t, a + 0.2, b); win($(c.win), a + 0.4, b);
+      const rec = (window.REC || {})[name];
+      if (!rec) continue;
+      const u = Math.max(0, t - (a + LEAD)), { r, sp, hold } = clipTime(c, u), xf = crossAt(c, u);
+      setFrame($(c.img), `rec-${name}/${frameAt(rec.frames, xf ? xf.r0 : r)}`);
+      const over = $(c.img + "x"); over.style.opacity = xf ? xf.k : 0; if (xf) setFrame(over, `rec-${name}/${frameAt(rec.frames, xf.r1)}`);
+      if (c.toast) show($(c.toast), t, hold != null && hold > 0.62 ? t - (hold - 0.62) : 99, b, 20, 0.5);
+      if (t < a + 0.6 || t > b - 0.3 || xf) continue; // no cursor during a dissolve
+      let app = appCursor(rec.log, r);
+      for (const [pt, x, y, click] of rec.log) if (click && r >= pt && r < pt + 0.4 * sp) clickAt = [...toPage([x, y]), (r - pt) / (0.4 * sp)];
+      if (hold != null && c.end) {
+        const k = easeIO(hold / 0.45); app = [app[0] + (c.end[0] - app[0]) * k, app[1] + (c.end[1] - app[1]) * k];
+        if (hold > 0.5 && hold < 0.9) clickAt = [...toPage(c.end), (hold - 0.5) / 0.4];
+      }
+      cur = toPage(app);
+    }
+    // 5 · close, fade to white at the very end
+    { const a = S.s5[0], k = ease((t - a) / 0.9), el = $("elogo");
+      el.style.opacity = k; el.style.filter = `blur(${(1 - k) * 10}px)`; el.style.transform = `scale(${1.2 - 0.2 * k})`;
+      show($("e1"), t, a + 0.4, 99); show($("e2"), t, a + 0.9, 99);
+      document.body.style.opacity = 1 - clamp((t - (window.TOTAL - 0.7)) / 0.7); }
+    // Cursor and click ripple
+    const c = $("cursor"); c.style.opacity = cur ? 1 : 0; if (cur) c.style.transform = `translate(${cur[0]}px, ${cur[1]}px)`;
+    const rp = $("ripple");
+    if (clickAt) { const k = clamp(clickAt[2]); rp.style.opacity = 1 - k; rp.style.transform = `translate(${clickAt[0] - 10}px, ${clickAt[1] - 10}px) scale(${1 + 3 * k})`; } else rp.style.opacity = 0;
+    await Promise.all(pending);
+  };
+  if (!location.search.includes("still")) { const t0 = performance.now(); const tick = async (now) => { await window.render(((now - t0) / 1000) % window.TOTAL); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+</script>
+</body>
+</html>

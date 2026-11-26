@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo hero flyer</title>
+<!--
+  PHOTO HERO: a product, dish or place, with one strong photo and a headline band.
+
+  PHOTO: save the owner's real photo next to this file as photo.jpg. It fills the top of the flyer
+  (object-fit: cover). If photo.jpg is missing, a brand-colour gradient with a sun motif shows instead.
+  To keep the important part of the photo in frame, change --photo-focus (e.g. "50% 30%").
+
+  CONTENT SLOTS (edit the text inside each data-slot element):
+    photo        the <img src="photo.jpg"> (swap the filename if needed; keep alt="" for a decorative photo)
+    logo         the brand mark and name (swap for <img src="logo.png" alt="Name"> if you have a logo file)
+    tag          small pill over the photo, e.g. "Baked every morning"
+    price        round sticker: small word, the price, small word. Delete the whole sticker if there is no price
+    headline     at most six words. Wrap one or two words in <em> to colour them
+    subline      one supporting line
+    when         hours, place or availability
+    cta          the action, e.g. "Order on WhatsApp"
+    contact      phone, WhatsApp, handle or link
+    terms        small print (optional)
+
+  BRAND: change the variables at the top of the <style> block. Nothing else needs editing.
+  SIZE: put one class on <body>: size-post, size-square, size-story, size-a4 or size-a5.
+  All sample content (Sunrise Bakes, Accra) is imaginary.
+-->
+
+<!-- FONTS: swap this link for your brand's fonts, then update --font-head and --font-body below.
+     Get the link from fonts.google.com (Get font > Get embed code). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    /* BRAND: set these from brand.md */
+    --primary: #c2410c;
+    --accent: #ffc83d;
+    --text: #2a1608;
+    --bg: #fff4df;
+    --font-head: "Bricolage Grotesque", "Arial Black", Impact, sans-serif;
+    --font-body: "DM Sans", "Segoe UI", Arial, sans-serif;
+
+    --primary-deep: color-mix(in srgb, var(--primary) 78%, #000);
+    --photo-focus: 50% 50%;
+  }
+
+  /* Sizes. 1rem = 10 design pixels on a 108rem-wide flyer. Print sizes scale rem to millimetres. */
+  @page { margin: 0; }
+  @page a4 { size: 210mm 297mm; margin: 0; }
+  @page a5 { size: 148mm 210mm; margin: 0; }
+  @page social-post { size: 1080px 1350px; margin: 0; }
+  @page social-square { size: 1080px 1080px; margin: 0; }
+  @page social-story { size: 1080px 1920px; margin: 0; }
+
+  html { font-size: 10px; background: var(--bg); }
+  html:has(body.size-a4) { font-size: calc(210mm / 108); }
+  html:has(body.size-a5) { font-size: calc(148mm / 108); }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 108rem;
+    height: 135rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 3rem;
+    line-height: 1.3;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body.size-post   { page: social-post; }
+  body.size-square { page: social-square; height: 108rem; }
+  body.size-story  { page: social-story; height: 192rem; }
+  body.size-a4     { page: a4; height: 297mm; }
+  body.size-a5     { page: a5; height: 210mm; }
+
+  p, h1 { margin: 0; }
+
+  .flyer {
+    --m: 5.4rem;
+    --band: 60rem;       /* height of the headline band */
+    --top: 5.4rem;       /* where the logo row starts */
+    position: absolute; inset: 0;
+  }
+
+  /* The photo, with a brand gradient behind it for when there is no photo.
+     No photo: the gradient is a sunrise over rolling hills, drawn in CSS. */
+  .photo {
+    position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--band) - 6rem);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 78%, var(--accent) 0 17rem, transparent 17.2rem),
+      radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--accent) 55%, transparent) 0 27rem, transparent 27.2rem),
+      radial-gradient(circle at 50% 78%, color-mix(in srgb, var(--accent) 28%, transparent) 0 40rem, transparent 40.2rem),
+      radial-gradient(120rem 60rem at 20% 118%, var(--primary-deep) 0 58%, transparent 58.3%),
+      radial-gradient(130rem 56rem at 95% 122%, var(--primary) 0 60%, transparent 60.3%),
+      linear-gradient(180deg, color-mix(in srgb, var(--primary) 85%, var(--accent)) 0%, var(--primary) 100%);
+  }
+  .photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: var(--photo-focus);
+    display: block;
+  }
+  /* a soft shade so the logo row stays readable over any photo */
+  .photo::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(30,12,2,.45) 0, transparent 22rem);
+  }
+
+  .top {
+    position: absolute; left: var(--m); right: var(--m); top: var(--top);
+    display: flex; justify-content: space-between; align-items: center; gap: 2rem;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 1.6rem;
+    background: var(--bg); border-radius: 99rem; padding: 1.2rem 3rem 1.2rem 1.4rem;
+  }
+  .mark {
+    width: 5.6rem; height: 5.6rem; border-radius: 50%; flex: none;
+    background: linear-gradient(to bottom, var(--primary) 0 54%, transparent 54% 62%, var(--primary) 62% 74%, transparent 74% 82%, var(--primary) 82% 100%);
+  }
+  .brand .name { font: 800 3.2rem/1 var(--font-head); letter-spacing: -.01em; color: var(--text); }
+  .brand img { height: 5.6rem; width: auto; display: block; }
+  .tag {
+    background: var(--accent); color: var(--text);
+    font: 700 2.6rem/1 var(--font-body);
+    padding: 1.9rem 2.8rem; border-radius: 99rem; white-space: nowrap;
+  }
+
+  /* The headline band */
+  .band {
+    position: absolute; left: 0; right: 0; bottom: 0; height: var(--band);
+    background: var(--bg);
+    padding: 5rem var(--m) 5.4rem;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    border-top-left-radius: 5rem; border-top-right-radius: 5rem;
+  }
+  .headline {
+    font: 800 11.6rem/.9 var(--font-head); letter-spacing: -.04em; color: var(--text); text-wrap: balance;
+  }
+  .headline em { font-style: normal; color: var(--primary); }
+  .subline { margin-top: 2.4rem; font-size: 3.4rem; line-height: 1.3; max-width: 74rem; }
+  .foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3.4rem; }
+  .when { font: 700 3.1rem/1.2 var(--font-head); color: var(--primary); letter-spacing: -.005em; }
+  .cta {
+    display: flex; align-items: stretch; border-radius: 99rem; overflow: hidden; background: var(--text); max-width: 100%;
+  }
+  .cta .action { background: var(--primary); color: var(--bg); font: 800 3.2rem/1 var(--font-head); padding: 2.4rem 3.2rem; white-space: nowrap; }
+  .cta .contact { font: 700 3.2rem/1 var(--font-body); padding: 2.4rem 3.4rem 2.4rem 2.8rem; color: var(--bg); white-space: nowrap; display: flex; align-items: center; }
+  .terms { margin-top: 2.2rem; font-size: 2.4rem; line-height: 1.3; }
+
+  /* Price sticker, straddling the photo and the band */
+  .sticker {
+    position: absolute; right: 5.4rem; bottom: calc(var(--band) - 3rem);
+    width: 27rem; height: 27rem; border-radius: 50%;
+    background: var(--accent); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transform: rotate(-8deg); z-index: 3;
+    box-shadow: 0 0 0 1rem var(--bg);
+    text-align: center;
+  }
+  .sticker small { font: 700 2.6rem/1 var(--font-body); text-transform: uppercase; letter-spacing: .1em; }
+  .sticker b { font: 800 6.6rem/.95 var(--font-head); letter-spacing: -.04em; margin: 1rem 0; white-space: nowrap; }
+
+  /* ---------- POST 1080 x 1350: photo on top, band 44% ---------- */
+  .size-post .flyer { --band: 57rem; }
+
+  /* ---------- SQUARE 1080 x 1080: photo bleeds behind a shorter band; subline dropped ---------- */
+  .size-square .flyer { --band: 44rem; --top: 4.6rem; }
+  .size-square .band { padding: 4.2rem var(--m) 4.4rem; }
+  .size-square .headline { font-size: 9.4rem; max-width: 66rem; }
+  .size-square .subline { display: none; }
+  .size-square .sticker { width: 23rem; height: 23rem; bottom: calc(var(--band) - 1rem); }
+  .size-square .sticker b { font-size: 5.6rem; }
+  .size-square .sticker small { font-size: 2.2rem; }
+  .size-square .foot { gap: 1.6rem 3rem; }
+  .size-square .cta .action, .size-square .cta .contact { font-size: 2.8rem; padding-top: 2rem; padding-bottom: 2rem; }
+  .size-square .when { font-size: 2.8rem; }
+  .size-square .terms { display: none; }
+
+  /* ---------- STORY 1080 x 1920: photo fills the top; nothing in the top or bottom 250px ---------- */
+  .size-story .flyer { --band: 88rem; --top: 27rem; }
+  .size-story .band { padding: 6rem var(--m) 27rem; }
+  .size-story .headline { font-size: 13.2rem; }
+  .size-story .subline { font-size: 3.8rem; margin-top: 3rem; }
+  .size-story .sticker { width: 31rem; height: 31rem; bottom: calc(var(--band) - 3rem); }
+  .size-story .sticker b { font-size: 7.6rem; }
+  .size-story .foot { flex-direction: column; align-items: flex-start; gap: 2.4rem; }
+  .size-story .terms { display: none; }
+
+  /* ---------- A4 and A5: taller page, more room for the photo ---------- */
+  .size-a4 .flyer, .size-a5 .flyer { --band: 66rem; --top: 7.2rem; }
+  .size-a4 .band, .size-a5 .band { padding: 5.6rem var(--m) 7rem; }
+  .size-a4 .headline, .size-a5 .headline { font-size: 12.4rem; }
+  .size-a4 .subline, .size-a5 .subline { font-size: 3.6rem; }
+  .size-a4 .terms, .size-a5 .terms { font-size: 2.6rem; }
+</style>
+</head>
+
+<body class="size-post">
+  <main class="flyer">
+    <div class="photo" data-slot="photo">
+      <!-- If photo.jpg is missing the image removes itself and the brand gradient shows. -->
+      <img src="photo.jpg" alt="" onerror="this.remove()">
+    </div>
+
+    <header class="top">
+      <div class="brand" data-slot="logo"><span class="mark"></span><span class="name">Sunrise Bakes</span></div>
+      <p class="tag" data-slot="tag">Baked every morning</p>
+    </header>
+
+    <div class="sticker" data-slot="price"><small>from</small><b>GHS 35</b><small>a loaf</small></div>
+
+    <section class="band">
+      <h1 class="headline" data-slot="headline">Fresh <em>sourdough</em>, daily</h1>
+      <p class="subline" data-slot="subline">Slow-fermented for 24 hours. Crisp crust, soft crumb, out of the oven by 7am.</p>
+      <div class="foot">
+        <p class="when" data-slot="when">Open 7am &ndash; 7pm &middot; Osu</p>
+        <div class="cta">
+          <span class="action" data-slot="cta">Order now</span>
+          <span class="contact" data-slot="contact">024 000 0000</span>
+        </div>
+      </div>
+      <p class="terms" data-slot="terms">Pre-order before 5pm for next-morning pickup.</p>
+    </section>
+  </main>
+</body>
+</html>
