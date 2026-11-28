@@ -105,6 +105,8 @@ section.block h2 { max-width: 760px; }
 .site-foot .talk i { width: 7px; height: 7px; border-radius: 50%; background: var(--leaf); }
 .site-foot .talk:hover, .site-foot .talk:focus-visible { background: #2389df; }
 .site-foot .where { color: var(--soft); letter-spacing: .12em; text-transform: uppercase; font-size: 11px; margin: 0; }
+.site-foot .where .stats-link { color: var(--faint); text-decoration: none; }
+.site-foot .where .stats-link:hover, .site-foot .where .stats-link:focus-visible { color: var(--soft); outline: none; }
 
 /* gentle reveal */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }

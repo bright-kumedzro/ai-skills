@@ -1,5 +1,9 @@
 {
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": "site",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "regions": ["lhr1"],
+  "headers": [
+    { "source": "/stats", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
 }

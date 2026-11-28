@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stats · AI Skills</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0c0c">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    .stats { padding: 110px 0 48px; }
+    .stats h1 { margin-bottom: 8px; }
+    .stats .sub { color: var(--soft); margin: 0 0 40px; max-width: 560px; }
+    .tiles { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); margin-bottom: 40px; }
+    @media (min-width: 760px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+    .tile-s { background: var(--surface); border-radius: 18px; padding: 20px; }
+    .tile-s b { display: block; font-size: clamp(28px, 5vw, 40px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+    .tile-s span { display: block; color: var(--soft); font-size: 13px; margin-top: 6px; }
+    .stats h2 { font-size: 20px; margin: 36px 0 14px; letter-spacing: -.01em; }
+    .bars { display: grid; gap: 10px; background: var(--surface); border-radius: 18px; padding: 20px; color: var(--soft); font-size: 14px; }
+    .bar { display: grid; grid-template-columns: minmax(96px, 170px) 1fr 48px; align-items: center; gap: 12px; font-size: 14px; }
+    .bar i { display: block; height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+    .bar u { display: block; height: 100%; border-radius: 999px; background: var(--c, var(--accent)); text-decoration: none; }
+    .bar em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; color: var(--body); }
+    .bar span { color: var(--body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chart { background: var(--surface); border-radius: 18px; padding: 20px; }
+    .chart svg { display: block; width: 100%; height: 140px; }
+    .chart .axis { display: flex; justify-content: space-between; color: var(--soft); font-size: 12px; margin-top: 8px; }
+    .note { color: var(--soft); font-size: 13px; margin-top: 36px; max-width: 620px; }
+    .calm { background: var(--surface); border-radius: 18px; padding: 28px; color: var(--body); }
+    .calm b { color: var(--ink); font-weight: 600; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="wrap stats">
+      <a class="pill" href="/">&larr; Back to AI Skills</a>
+      <p class="eyebrow" style="margin-top:32px">Open numbers</p>
+      <h1>Stats</h1>
+      <p class="sub">Anonymous counts only: no names, no cookies, no IP addresses. Just how many people visited, which skills they took and where they came from.</p>
+
+      <div id="calm" class="calm" hidden><b>Counting is not connected yet.</b> Numbers will show here once the counter is switched on.</div>
+
+      <div id="live" hidden>
+        <div class="tiles">
+          <div class="tile-s"><b id="t-visit">0</b><span>Visits</span></div>
+          <div class="tile-s"><b id="t-dl">0</b><span>Skill downloads</span></div>
+          <div class="tile-s"><b id="t-ex">0</b><span>Examples opened</span></div>
+          <div class="tile-s"><b id="t-gh">0</b><span>GitHub clicks</span></div>
+        </div>
+        <h2>Downloads per skill</h2>
+        <div class="bars" id="b-dl"></div>
+        <h2>Examples opened per skill</h2>
+        <div class="bars" id="b-ex"></div>
+        <h2>Where visits came from</h2>
+        <div class="bars" id="b-src"></div>
+        <h2>Downloads, last 30 days</h2>
+        <div class="chart"><svg id="chart" viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Daily downloads over the last 30 days"></svg><div class="axis"><span id="a-from"></span><span id="a-to"></span></div></div>
+      </div>
+      <p class="note">Counts are tallied by event name only. Automated browsers and bots are ignored.</p>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var SKILLS = [['brand-kit', 'Brand kit', '#33adff'], ['flyer', 'Flyer', '#ffc83d'], ['customer-reply', 'Customer reply', '#5cc976'], ['product-promo-video', 'Product promo video', '#c58cff']];
+      var $ = function (id) { return document.getElementById(id); };
+      function bars(el, rows, color) {
+        var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat(1));
+        el.innerHTML = '';
+        rows.forEach(function (r) {
+          var d = document.createElement('div'); d.className = 'bar';
+          var s = document.createElement('span'); s.textContent = r[0];
+          var i = document.createElement('i'), u = document.createElement('u');
+          u.style.width = (r[1] / max * 100) + '%'; u.style.setProperty('--c', r[2] || color); i.appendChild(u);
+          var e = document.createElement('em'); e.textContent = r[1];
+          d.appendChild(s); d.appendChild(i); d.appendChild(e); el.appendChild(d);
+        });
+      }
+      function calm() { $('calm').hidden = false; }
+      fetch('/api/count?days=30', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        if (!d || !d.totals) throw 0;
+        var t = d.totals;
+        $('t-visit').textContent = t.visit || 0; $('t-dl').textContent = d.downloads || 0; $('t-ex').textContent = d.examples || 0; $('t-gh').textContent = t.github || 0;
+        bars($('b-dl'), SKILLS.map(function (s) { return [s[1], t['download:' + s[0]] || 0, s[2]]; }));
+        bars($('b-ex'), SKILLS.map(function (s) { return [s[1], t['example:' + s[0]] || 0, s[2]]; }));
+        var src = Object.keys(d.sources || {}).map(function (k) { return [k, d.sources[k]]; }).filter(function (r) { return r[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; });
+        if (src.length) bars($('b-src'), src, 'var(--accent)'); else $('b-src').textContent = 'No visits counted yet.';
+        var days = d.daily || [], max = Math.max.apply(null, days.map(function (x) { return x.downloads; }).concat(1)), w = 300 / Math.max(days.length, 1);
+        $('chart').innerHTML = days.map(function (x, i) { var h = x.downloads / max * 96; return '<rect x="' + (i * w + 1) + '" y="' + (100 - h) + '" width="' + (w - 2) + '" height="' + Math.max(h, 1) + '" rx="1.5" fill="' + (x.downloads ? '#33adff' : '#232323') + '"/>'; }).join('');
+        if (days.length) { $('a-from').textContent = days[0].date; $('a-to').textContent = days[days.length - 1].date; }
+        $('live').hidden = false;
+      }).catch(calm);
+    })();
+  </script>
+</body>
+</html>

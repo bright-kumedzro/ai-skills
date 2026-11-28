@@ -112,6 +112,7 @@ const head = ({ slug, title, desc, extra = '' }) => `<!doctype html>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">${extra}
   <link rel="stylesheet" href="/style.css">
   <script>document.documentElement.classList.add('js')</script>
+  <script src="/track.js" defer></script>
 </head>`;
 
 const foot = `    <footer class="site-foot">
@@ -122,7 +123,7 @@ const foot = `    <footer class="site-foot">
         <a href="https://www.brightkumedzro.com/playground">Playground</a>
         <a class="talk" href="https://www.brightkumedzro.com/contact"><i></i>Let&rsquo;s talk</a>
       </nav>
-      <p class="where">Accra, Ghana &middot; 2026</p>
+      <p class="where">Accra, Ghana &middot; 2026 &middot; <a class="stats-link" href="/stats" rel="nofollow">Stats</a></p>
     </footer>`;
 
 const script = `  <script>
