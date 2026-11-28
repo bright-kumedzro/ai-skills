@@ -98,7 +98,8 @@ const head = ({ slug, title, desc, extra = '' }) => `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${esc(title)} · Bright Kumedzro</title>
   <meta name="description" content="${esc(desc)}">
-  <meta name="theme-color" content="#0c0c0c">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="${SITE}/examples/${slug}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="${SITE}/examples/${slug}">
@@ -110,7 +111,9 @@ const head = ({ slug, title, desc, extra = '' }) => `<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">${extra}
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="/style.css">
+  <script src="/theme.js"></script>
   <script>document.documentElement.classList.add('js')</script>
   <script src="/track.js" defer></script>
 </head>`;
@@ -189,6 +192,7 @@ ${body}
 ${foot}
   </main>
 ${script}
+  <script src="https://feedback.brightkumedzro.com/w.js" data-site="QkFZ-pPLeHtiURwR" async></script>
 </body>
 </html>
 `;
